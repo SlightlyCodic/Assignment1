@@ -41,6 +41,24 @@ async def get_tasks(id: int):
             return task
     raise HTTPException(status_code=404, detail=f"Task {id} not found")
 
+@app.put("/tasks/{id}")
+async def update_task(id: int, task: NewTask):
+    for existing_task in tasks:
+        if existing_task["id"] == id:
+            if task.title is None or task.title.strip() == "":
+                raise HTTPException(status_code=400, detail="Task title cannot be empty")
+            existing_task["title"] = task.title
+            return existing_task
+    raise HTTPException(status_code=404, detail=f"Task {id} not found")
+
+@app.delete("/tasks/{id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_task(id: int):
+    for existing_task in tasks:
+        if existing_task["id"] == id:
+            tasks.remove(existing_task)
+            return
+    raise HTTPException(status_code=404, detail=f"Task {id} not found")
+
 
 
 @app.get("/health")
