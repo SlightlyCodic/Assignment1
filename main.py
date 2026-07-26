@@ -1,10 +1,30 @@
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from fastapi import status
 
-tasks = [{"id":1, "title":"Brush teeth", "done":True},
-         {"id":2, "title":"Take a shower", "done":False},
-         {"id":3, "title":"Get dressed", "done":False}]
+class NewTask(BaseModel):
+    title: str
+
+tasks = [
+    {"id": 1, "title": "Brush teeth", "done": True},
+    {"id": 2, "title": "Take a shower", "done": False},
+    {"id": 3, "title": "Get dressed", "done": False},
+]
 
 app = FastAPI()
+
+def next_id():
+    if not tasks:
+        return 1
+    return max(task["id"] for task in tasks) + 1
+
+@app.post("/tasks", status_code=201)
+async def create_task(task: NewTask):
+    if task.title is None or task.title.strip() == "":
+        raise HTTPException(status_code=400, detail="Task title cannot be empty")
+    new_task = {"id": next_id(), "title": task.title, "done": False}
+    tasks.append(new_task)
+    return new_task
 
 @app.get("/")
 async def root():
@@ -19,7 +39,9 @@ async def get_tasks(id: int):
     for task in tasks:
         if task["id"] == id:
             return task
-    raise HTTPException(status_code=404, detail=f"Task 99 not found")
+    raise HTTPException(status_code=404, detail=f"Task {id} not found")
+
+
 
 @app.get("/health")
 async def health_check():
