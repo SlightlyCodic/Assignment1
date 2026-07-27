@@ -31,7 +31,9 @@ async def root():
     return {"name": "Task API", "version": "1.0", "endpoints": ["/tasks"]}
 
 @app.get("/tasks")
-async def get_tasks():
+async def get_tasks(done: bool = None):
+    if done is not None:
+        return [task for task in tasks if task["done"] == done]
     return tasks
 
 @app.get("/tasks/{id}")
@@ -58,6 +60,9 @@ async def delete_task(id: int):
             tasks.remove(existing_task)
             return
     raise HTTPException(status_code=404, detail=f"Task {id} not found")
+
+
+
 
 
 
