@@ -64,6 +64,17 @@ async def delete_task(id: int):
             return
     raise HTTPException(status_code=404, detail=f"Task {id} not found")
 
+@app.get("/stats")
+async def get_stats():
+    total_tasks = len(tasks)
+    completed_tasks = sum(1 for task in tasks if task["done"])
+    pending_tasks = total_tasks - completed_tasks
+    return {
+        "total": total_tasks,
+        "done": completed_tasks,
+        "open": pending_tasks
+    }
+
 
 @app.get("/health")
 async def health_check():
