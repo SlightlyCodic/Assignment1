@@ -75,6 +75,10 @@ async def get_stats():
         "open": pending_tasks
     }
 
+@app.post("/reset")
+async def reset_tasks():
+    tasks.clear()
+    return {"message": "All tasks have been reset."}
 
 @app.get("/health")
 async def health_check():
