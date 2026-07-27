@@ -78,7 +78,12 @@ async def get_stats():
 @app.post("/reset")
 async def reset_tasks():
     tasks.clear()
-    return {"message": "All tasks have been reset."}
+    tasks.extend([
+        {"id": 1, "title": "Brush teeth", "done": True},
+        {"id": 2, "title": "Take a shower", "done": False},
+        {"id": 3, "title": "Get dressed", "done": False},
+    ])
+    return tasks
 
 @app.get("/health")
 async def health_check():
