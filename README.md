@@ -50,3 +50,8 @@ content-type: application/json
 
 ## The mortality experiment
 After creating several new tasks and restarting the FastAPI server, the newly created tasks disappeared and only the original three tasks remained. This happened because the tasks are stored in an in-memory Python list, so the data is lost when the application stops or restarts.
+
+## AI vs me
+What did the AI do better- It created the three different data models each for Task, TaskCreate and TaskUpdate, Better Status code usage, detailed.
+What did it get wrong or quietly ignore from your prompt?- Nothing really all i could see is all the features are implemented as i asked for in the prompt
+What did it get wrong or quietly ignore from your prompt? - Nothing, I used a high capable model with high effort for this prompt.
