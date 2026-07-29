@@ -47,3 +47,6 @@ content-type: application/json
 ## Swagger UI screenshot
 
 ![Swagger UI screenshot](docs/file.jpe)
+
+## The mortality experiment
+After creating several new tasks and restarting the FastAPI server, the newly created tasks disappeared and only the original three tasks remained. This happened because the tasks are stored in an in-memory Python list, so the data is lost when the application stops or restarts.
